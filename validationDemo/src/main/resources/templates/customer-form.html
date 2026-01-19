@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http:/thymelaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Registration Form</title>
+
+    <style>
+        .error {color:red}
+    </style>
+</head>
+<body>
+
+<i>Fill out thr form. Asterisk (*) means required.</i>
+<br><br>
+<form th:action="@{/processForm}" th:object="${customer}" method="POST">
+
+    First name: <input type="text" th:field="*{firstName}">
+    <br><br>
+    Last name (*): <input type="text" th:field="*{lastName}">
+    <!-- Add error message (if present) -->
+    <!-- th:if (Check if error message for lastName)
+         th:error (Display error message for lastName)-->
+    <span th:if="${#fields.hasErrors('lastName')}"
+          th:errors="*{lastName}"
+          class="error">
+    </span>
+    <!--
+        Part	                                  Purpose
+        #fields.hasErrors('lastName')	          Check whether any validation error exists for the field
+        th:errors="*{lastName}"	                  Display the actual message(s) for that field
+        class="error"	                          Styling (optional)
+        th:if                                     Makes sure the message is rendered only when an error exists
+    -->
+    <br><br>
+
+    Free passes:
+    <input type="text" th:field="*{freePasses}">
+    <!-- Add error message (if present) -->
+    <span th:if="${#fields.hasErrors('freePasses')}"
+          th:errors="*{freePasses}"
+          class="error">
+    </span>
+
+    <br><br>
+    Postal Code :
+    <input type="text" th:field="*{postalCode}">
+    <!-- Add error message (if present) -->
+    <span th:if="${#fields.hasErrors('postalCode')}"
+          th:errors="*{postalCode}"
+          class="error">
+    </span>
+    <br><br>
+
+    Course Code :
+    <input type="text" th:field="*{courseCode}">
+    <!-- Add error message (if present) -->
+    <span th:if="${#fields.hasErrors('courseCode')}"
+          th:errors="*{courseCode}"
+          class="error">
+    </span>
+    <br><br>
+    <input type="submit" value="Submit"/>
+    <br><br>
+</form>
+
+
+
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www/thymeleaf.org">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Save Employee</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h3 {
+            color: #2d3748;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3::before {
+            content: "👥";
+            font-size: 2rem;
+        }
+
+        .h4 {
+            color: #4a5568;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .h4::before {
+            content: "📝";
+            font-size: 1.5rem;
+        }
+
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 45px;
+            top: -10px;
+            background: white;
+            padding: 0 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #667eea;
+            z-index: 1;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100% !important;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f7fafc;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background-color: white;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+        }
+
+        .btn-info {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+            background-color: #f7fafc;
+            transform: translateX(-5px);
+        }
+
+        .back-link i {
+            font-size: 1.2rem;
+        }
+
+        /* Animation for form inputs */
+        .form-control {
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+            }
+
+            .h4 {
+                font-size: 1.2rem;
+            }
+
+            .form-control {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Success message style (if needed) */
+        .alert {
+            border-radius: 12px;
+            border: none;
+            animation: slideDown 0.5s ease-in-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading effect for submit button */
+        .btn-info:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h3>Employee Directory</h3>
+    <hr>
+    <p class="h4 mb-4">Save Employee</p>
+
+    <!-- Real work send form data to /employees/save-->
+    <form action="#" th:action="@{/employees/save}"
+          th:object="${employee}" method="post">
+
+        <!-- Add hidden form field to handle the update -->
+        <input type="hidden" th:field="*{id}">
+
+        <!-- First Name -->
+        <div class="form-group">
+            <i class="fas fa-user"></i>
+            <input type="text" th:field="*{firstName}"
+                   class="form-control mb-4" placeholder="First name" required>
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group">
+            <i class="fas fa-user"></i>
+            <input type="text" th:field="*{lastName}"
+                   class="form-control mb-4" placeholder="Last name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" th:field="*{email}"
+                   class="form-control mb-4" placeholder="Email" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-info">
+            <i class="fas fa-save"></i> Save Employee
+        </button>
+    </form>
+
+    <!--
+    - When form is loaded will call employee.getFirstName a... employee.getEmail
+    - When form is submitted will call :  employee.setFirstName() ... employee.setLastName()
+    -->
+
+    <hr>
+
+    <!-- Add a navigation link at bottom of page -->
+    <a th:href="@{/employees/list}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Employees List
+    </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
